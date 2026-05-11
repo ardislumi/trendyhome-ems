@@ -1,3 +1,6 @@
+
+
+
 <!DOCTYPE html>
 <html lang="sq">
 <head>
@@ -111,6 +114,44 @@
     }
   </style>
 </head>
+<section id="chat" class="page-view">
+  <div class="mb-6">
+    <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Chat</h1>
+    <p class="text-slate-500 mt-2">Bisedë publike me të gjithë ose private me një përdorues</p>
+  </div>
+
+  <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+    <div class="bg-white rounded-3xl card-shadow p-4">
+      <button id="chatPublicBtn" class="w-full rounded-2xl bg-blue-600 text-white px-4 py-3 font-semibold mb-3">
+        Chat i përgjithshëm
+      </button>
+      <div id="chatUsersList" class="space-y-2"></div>
+    </div>
+
+    <div class="xl:col-span-3 bg-white rounded-3xl card-shadow overflow-hidden flex flex-col min-h-[620px]">
+      <div class="p-5 border-b border-slate-200">
+        <h2 id="chatTitle" class="font-bold text-lg">Chat i përgjithshëm</h2>
+        <p id="chatSubtitle" class="text-sm text-slate-500 mt-1">Të gjithë përdoruesit mund të shkruajnë këtu</p>
+      </div>
+
+      <div id="chatMessagesList" class="flex-1 p-5 space-y-3 overflow-y-auto scrollbar bg-slate-50"></div>
+
+      <form id="chatForm" class="p-4 border-t border-slate-200 bg-white flex gap-3">
+        <input
+          id="chatInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Shkruaj mesazh..."
+          class="flex-1 rounded-2xl border border-slate-200 px-4 py-3 outline-none focus:ring-4 focus:ring-blue-100 focus:border-blue-500"
+        />
+        <button type="submit" class="rounded-2xl bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 font-semibold flex items-center gap-2">
+          <i data-lucide="send" class="w-4 h-4"></i>
+          <span>Dërgo</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
 
 <body class="text-slate-800">
   <div id="configBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-3 text-sm"></div>
@@ -195,6 +236,11 @@
           <div class="w-12 h-12 rounded-2xl bg-blue-500/20 border border-blue-400/20 flex items-center justify-center">
             <i data-lucide="layers-3" class="w-6 h-6 text-blue-300"></i>
           </div>
+          <button id="menuChat" data-page="chat" class="nav-btn w-full flex items-center gap-3 px-4 py-3 rounded-2xl text-left hover:bg-white/10 transition">
+  <i data-lucide="message-circle" class="w-5 h-5 text-slate-400"></i>
+  <span class="font-medium">Chat</span>
+</button>
+
           <div>
             <p class="font-bold text-lg">TrendyHome EMS</p>
             <p class="text-xs text-slate-400" data-i18n="panelProfessional">Panel profesional</p>
@@ -281,6 +327,7 @@
       </header>
 
       <!-- MOBILE MENU -->
+
       <div id="mobileMenu" class="hidden md:hidden fixed inset-0 z-40 bg-slate-900/50 backdrop-blur-sm">
         <div class="w-72 h-full bg-white p-4 shadow-2xl mobile-safe">
           <div class="flex items-center justify-between mb-5">
@@ -288,6 +335,7 @@
             <button id="mobileMenuClose" class="p-2 rounded-xl hover:bg-slate-100">
               <i data-lucide="x" class="w-5 h-5"></i>
             </button>
+             <button id="mobileMenuChat" data-mobile-page="chat" class="mobile-nav-btn w-full text-left rounded-2xl px-4 py-3 hover:bg-slate-100">Chat</button>
           </div>
 
           <div class="space-y-2">
